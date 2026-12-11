@@ -1,28 +1,63 @@
 ---
 name: procure-sentinel
-description: Cross-border indirect procurement vendor qualification workflow (CN QCC/TYC MCP + SG ACRA + Global Sanctions + Bid-Rigging Graph + 5-Agent Zero-Hallucination Document Auditor) paired with standardized global TCO, tax, and audit governance.
+description: Use when screening or shortlisting suppliers for cross-border indirect procurement (cloud/AI/SaaS, hardware/IoT, marketing, BPO and collections, vehicle and asset services, office/travel/consulting), checking a bidder list for sanctions, shell companies, bid-rigging or employee conflicts of interest, auditing a shortlisted vendor's data room (MSA, DPA, SOC 2, insurance), or turning ProcureSentinel outputs into an approval memo. 跨境间接采购供应商资审、围标串标与利益冲突排查、短名单资料包审阅时使用。
 ---
 
-# ProcureSentinel Agent Skill (v1.1.0)
+# ProcureSentinel 供应商资审技能 (v1.2.0)
 
-Use this skill when conducting supplier qualification, RFP shortlist screening, bid-rigging / conflict-of-interest checks, or data room compliance audits across cross-border indirect procurement categories.
+把一份投标/报名名单变成可审计的资审结论：先确定性地筛掉红线主体，再只对短名单做带原文引号和页码复核的资料包审阅，最后按品类权重出 10 分制结论。
 
-## Available Category Profiles
+## 1. 选品类模板 Pick the profile
 
-Select the matching profile under `profiles/`:
-- `profiles/it_cloud_ai.yaml` — Public Cloud, GPU/AI compute, LLM APIs, SaaS, credit/risk data.
-- `profiles/hardware_iot.yaml` — In-vehicle terminals, IoT hardware, enterprise IT hardware & maintenance.
-- `profiles/marketing_events.yaml` — Media buying, digital acquisition, international exhibitions, agencies.
-- `profiles/bpo_collections_services.yaml` — Multilingual outsourced customer service, licensed collections & regulated BPO.
-- `profiles/corporate_operations.yaml` — Multi-entity office leasing/fit-out, corporate travel (TMC), legal/tax consulting.
+| 采购对象 What is being bought | Profile |
+| :--- | :--- |
+| 公有云、GPU/AI 算力、LLM API、SaaS、征信/风控数据源 | `profiles/it_cloud_ai.yaml` |
+| 车载终端、IoT 硬件、IT 硬件及维保 | `profiles/hardware_iot.yaml` |
+| 媒体投放、数字获客、会展、品牌/创意代理 | `profiles/marketing_events.yaml` |
+| 外包客服、催收、外呼及其他强监管 BPO | `profiles/bpo_collections_services.yaml` |
+| 车况评估、收车拖车、抵押车仓储与拍卖处置、车险、GPS | `profiles/vehicle_asset_services.yaml` |
+| 办公租赁与装修、商旅 TMC、法财税咨询 | `profiles/corporate_operations.yaml` |
 
-## Workflow
+一个寻源项目跨两类时（如"GPS 终端 + 收车服务"），按合同主要风险选模板，另一类的资料包清单手工补查。
 
-1. **Batch Screening & Dual-Region Routing**: Run `procure-sentinel screen --input <vendors.csv> --profile profiles/<category>.yaml --watchlist <local_watchlist.csv>`.
-2. **Shortlist Data Room Audit**: For vendors passing red-line gates, place their submitted PDFs/TXT documents under `datarooms/<VendorID>/` and run `procure-sentinel audit --dataroom datarooms/<VendorID> --vendor "<Vendor Name>" --profile profiles/<category>.yaml`.
-3. **Compile Approval Package & Governance Handoff**: Review generated interactive HTML dashboard (`dashboard.html`), multi-tab Excel matrix (`screening_matrix.xlsx`), and citation-backed Markdown dossier (`approval_dossier.md`), then apply `docs/GLOBAL_GOVERNANCE_PLAYBOOK.md` for CFO Hard Saving sign-off, WHT/GST landed TCO checks, and 5-department joint review.
+## 2. 跑漏斗 Run the funnel
 
-## Guardrails
+```bash
+# 离线演示（不需要任何 API Key）
+procure-sentinel demo --output-dir outputs/demo
 
-- Never upload internal conflict-of-interest watchlists, company-specific rates, or confidential vendor bids to public repositories.
-- Always inspect deterministic quote verification status (`VERIFIED` vs `UNVERIFIED`) before citing any document risk in formal procurement approval memos.
+# Stage 1-3：双区路由 + 红线否决 + 围标/内部回避图谱（--mode 默认 mock）
+procure-sentinel screen --input <vendors.csv> --profile profiles/<category>.yaml \
+  --watchlist private_config/internal_watchlist.csv --output-dir outputs/<event_id> --mode live
+
+# Stage 4：只对通过红线的 3-5 家短名单审资料包
+procure-sentinel audit --dataroom datarooms/<VendorID> --vendor "<Vendor Name>" \
+  --profile profiles/<category>.yaml --mode live
+```
+
+输入 CSV 列格式参照 `examples/sample_vendors.csv`；内部回避名单格式参照 `examples/sample_internal_watchlist.csv`。真实名单只放在 `private_config/`，资料包只放在 `datarooms/`，两者都已被 `.gitignore` 拦截。
+
+## 3. 读结果 Read the outputs
+
+- `dashboard.html`：按决定（`PASS` / `CONDITIONAL` / `VETOED`）和管辖区筛选；先看 `VETOED` 的红线证据是否站得住。
+- `screening_matrix.xlsx`：初筛明细、围标与 COI 预警、短名单审阅台账。
+- `approval_dossier.md`：审批档案底稿。
+- 文档风险的核验状态决定能否引用：
+
+| 状态 | 能否写进正式审批意见 |
+| :--- | :--- |
+| `VERIFIED` | 可以，附文件名和页码 |
+| `VERIFIED_ADJACENT_PAGE` | 可以，页码改成实际命中的页 |
+| `UNVERIFIED` | 不可以；先人工对原文，确认后才能引用 |
+
+## 4. 出结论 Compile the decision
+
+对每家短名单输出：决定、10 分制分项得分、触发的红线及证据、已核验的文档风险、需要谈判修改的条款。商务、财税与内控口径（降本分类、落地税后 TCO、五单审计、续约台账、五部门联审）按 `docs/GLOBAL_GOVERNANCE_PLAYBOOK.md` 执行。
+
+## 常见错误 Common mistakes
+
+- 把模型给出的条款风险直接写进审批意见，没看核验状态。
+- 围标边只凭"同地址"就否决：联合办公地址、代理注册地址要人工复核后再定性。
+- 用供应商首轮报价做降本基线。
+- 把真实回避名单、报价或资料包提交到公开仓库。
+- 拿红线清单代替属地法务意见：各国牌照、税率和数据跨境规则以当地法务/税务确认为准。

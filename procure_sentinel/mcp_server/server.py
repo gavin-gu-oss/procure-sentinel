@@ -65,7 +65,7 @@ def handle_mcp_request(req: Dict[str, Any]) -> Dict[str, Any]:
             "id": req_id,
             "result": {
                 "protocolVersion": "2024-11-05",
-                "serverInfo": {"name": "procure-sentinel", "version": "1.1.0"},
+                "serverInfo": {"name": "procure-sentinel", "version": "1.2.0"},
                 "capabilities": {"tools": {}},
             },
         }

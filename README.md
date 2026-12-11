@@ -99,7 +99,8 @@ open outputs/demo/screening_matrix.xlsx   # macOS
 
 * `docs/PRD.md` — 完整产品需求文档与间采资审漏斗设计
 * `docs/ARCHITECTURE.md` — 系统架构、双区路由与零幻觉页码校验机制说明
-* `profiles/` — 脱敏 YAML 品类审查规则模板（IT云与AI、车载硬件与IoT、市场会展）
+* `profiles/` — 脱敏 YAML 品类审查规则模板（IT 云与 AI、车载硬件与 IoT、市场会展、外包客服与催收、车辆与资产服务、企业综合运营，共 6 套）
+* `docs/GLOBAL_GOVERNANCE_PLAYBOOK.md` — 去公司化的降本确权、跨境财税 TCO、上市级内控与联审口径
 * `procure_sentinel/core/` — 双区路由器、内存围标/关联交易图谱引擎、红线与 10 分制评分引擎
 * `procure_sentinel/connectors/` — 企查查 MCP、天眼查 MCP、新加坡 ACRA、OpenSanctions 适配器与 JSONL 断点续传管理器
 * `procure_sentinel/reviewers/` — 五大采购专家 Agent 提示词、确定性引号/页码校验器、本地资料包审阅器与双语 OSINT 检索器

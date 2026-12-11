@@ -7,6 +7,9 @@
 1. **IT / 云算力 / AI 大模型与 SaaS（`profiles/it_cloud_ai.yaml`）**：重点审查 PDPA/GDPR 合规、DPA 责任上限、SOC2/ISO27001、SLA 赔付及网络安全险。
 2. **车载硬件 / IoT 终端与线下交付（`profiles/hardware_iot.yaml`）**：重点审查实缴/参保规模、质量认证、备件池与售后网点韧性。
 3. **市场营销 / 国内外会展与专业咨询（`profiles/marketing_events.yaml`）**：重点防范围标串标、皮包公司、欠薪诉讼与版权侵权风险。
+4. **外包客服 / 催收 / 强监管 BPO（`profiles/bpo_collections_services.yaml`）**：重点审查属地牌照、反骚扰合规、录音审计与客户数据隔离。
+5. **车辆与资产服务（`profiles/vehicle_asset_services.yaml`）**：重点审查收车/拍卖/保险经纪牌照、评估与处置利益隔离、保管险额度与回收率 SLA。
+6. **企业综合运营（`profiles/corporate_operations.yaml`）**：重点审查开票主体一致、退租复原上限、商旅差标拦截与咨询封顶费用。
 
 ## 3. 五阶段审查漏斗需求
 

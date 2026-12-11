@@ -15,8 +15,11 @@ def test_jurisdiction_routing():
 
 
 def test_all_yaml_profiles_load_and_sum_to_one():
-    for fname in ["it_cloud_ai.yaml", "hardware_iot.yaml", "marketing_events.yaml"]:
-        profile = load_profile(REPO_ROOT / "profiles" / fname)
+    profile_paths = sorted((REPO_ROOT / "profiles").glob("*.yaml"))
+    assert len(profile_paths) >= 6
+    for path in profile_paths:
+        profile = load_profile(path)
+        assert profile["profile_id"] == path.stem
         total_w = round(sum(d["weight"] for d in profile["scoring_dimensions"]), 4)
         assert total_w == 1.0
 

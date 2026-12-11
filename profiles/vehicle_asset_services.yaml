@@ -1,0 +1,66 @@
+profile_id: vehicle_asset_services
+name: "车辆与资产服务（车况评估、拖车收车、拍卖处置、车辆保险与 GPS 追踪）审查模板"
+version: "1.2.0"
+description: "适用于资产金融/租赁业务的贷前车辆评估、贷后收车与拖车、抵押车仓储与拍卖处置、车险及 GPS/远程管控服务商准入审查，重点防控无牌照收车、评估与处置利益冲突、资产保管损失与消费者投诉风险。"
+
+red_lines:
+  - code: RL_SANCTIONS
+    name: "国际制裁或高危监管黑名单命中"
+    condition: "sanctions_hits > 0"
+    severity: CRITICAL
+    action: VETO
+  - code: RL_DISHONEST
+    name: "失信被执行人 / 吊销注销"
+    condition: "is_dishonest == true or status_inactive == true"
+    severity: CRITICAL
+    action: VETO
+  - code: RL_SHELL_ASSET
+    name: "疑似空壳收车/评估主体（中国主体参保人数 < 10）"
+    condition: "jurisdiction == 'CN' and insured_headcount < 10"
+    severity: HIGH
+    action: VETO
+  - code: RL_YOUNG_ENTITY
+    name: "成立年限不足 2 年（收车/处置类服务需特批）"
+    condition: "operating_years < 2.0"
+    severity: MEDIUM
+    action: FLAG_REVIEW
+  - code: RL_COLLUSION_HIGH
+    name: "围标关联或内部利益冲突命中（含评估方与拍卖方同一实控人）"
+    condition: "collusion_risk_level == 'HIGH' or internal_coi_hits > 0"
+    severity: CRITICAL
+    action: VETO
+
+scoring_dimensions:
+  - key: entity_stability
+    name: "属地牌照与主体合规"
+    weight: 0.25
+    description: "收车/拖车/拍卖/保险经纪等属地经营牌照、存续年限、股权穿透、无监管处罚记录"
+  - key: financial_health
+    name: "财务稳健与资产保管赔付能力"
+    weight: 0.15
+    description: "垫资能力、仓储保管险与公众责任险额度、无欠薪与群体诉讼"
+  - key: infosec_privacy
+    name: "客户数据与车辆定位数据保护"
+    weight: 0.15
+    description: "借款人个人信息与 GPS 轨迹最小化使用、访问日志、PDPA/GDPR/PIPL 等数据保护协议"
+  - key: technical_delivery
+    name: "网点覆盖、时效 SLA 与处置回收率"
+    weight: 0.30
+    description: "收车到库时效、评估偏差率、拍卖成交周期与回收率（处置价/评估价）、车辆损伤率与证据链完整度"
+  - key: reputation_esg
+    name: "消费者投诉与暴力收车舆情"
+    weight: 0.15
+    description: "监管通报、消费者投诉、暴力收车或违法占有车辆报道"
+
+thresholds:
+  pass_min_score: 7.5
+  conditional_min_score: 6.0
+
+dataroom_checklist:
+  - "Valid local licences for repossession / towing / auctioneering / insurance broking in every target jurisdiction"
+  - "Repossession conduct covenant (statutory notices, no force or threats, body-cam or photo evidence chain) & immediate termination for breach"
+  - "Separation of appraisal and auction disposal providers, or documented conflict controls if the same group"
+  - "Custody / storage insurance and public liability limits matching peak vehicles-in-yard value"
+  - "Disposal pricing transparency: reserve price approval, bidder list access, fee schedule with no hidden buyer premiums retained"
+  - "GPS / telematics data use limited to contracted purposes, with retention and deletion terms"
+  - "SLA metrics: repossession-to-yard time, appraisal variance vs final sale, recovery rate, damage incidents"
