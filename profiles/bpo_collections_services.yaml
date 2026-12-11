@@ -1,0 +1,60 @@
+profile_id: bpo_collections_services
+name: "跨境外包客服、合规催收与高监管 BPO 服务商审查模板"
+version: "1.1.0"
+description: "适用于多语种客服外包、金融贷后催收 BPO 及通信外呼服务商的跨区域准入审查，重点防控监管牌照缺失、暴力催收声誉风险与客户隐私泄露。"
+
+red_lines:
+  - code: RL_SANCTIONS
+    name: "国际制裁或高危监管黑名单命中"
+    condition: "sanctions_hits > 0"
+    severity: CRITICAL
+    action: VETO
+  - code: RL_DISHONEST
+    name: "失信被执行人 / 吊销注销"
+    condition: "is_dishonest == true or status_inactive == true"
+    severity: CRITICAL
+    action: VETO
+  - code: RL_SHELL_BPO
+    name: "空壳外包主体（中国主体参保人数 < 20）"
+    condition: "jurisdiction == 'CN' and insured_headcount < 20"
+    severity: HIGH
+    action: VETO
+  - code: RL_COLLUSION_HIGH
+    name: "围标关联或内部利益冲突命中"
+    condition: "collusion_risk_level == 'HIGH' or internal_coi_hits > 0"
+    severity: CRITICAL
+    action: VETO
+
+scoring_dimensions:
+  - key: entity_stability
+    name: "主体合规与属地持牌资质"
+    weight: 0.20
+    description: "目标市场本地催收/BPO 经营牌照、存续年限、股权穿透与无监管处罚记录"
+  - key: financial_health
+    name: "财务稳健性与人力履约保障"
+    weight: 0.15
+    description: "垫薪与现金流稳健度、无欠薪或群体劳动仲裁记录"
+  - key: infosec_privacy
+    name: "数据隔离、录音审计与反骚扰合规"
+    weight: 0.35
+    description: "ISO 27001/PCI-DSS、PDPA/GDPR 合规、坐席无纸化隔离、全量录音质检与违规即刻解约条款"
+  - key: technical_delivery
+    name: "多语种交付与 SLA 绩效达成"
+    weight: 0.20
+    description: "接通率/回款率/质检合格率基准、容灾备份坐席与阶梯佣金透明机制"
+  - key: reputation_esg
+    name: "监管口碑与负面舆情风控"
+    weight: 0.10
+    description: "消费者投诉、暴力催收报道、数据泄露事件与监管通报记录"
+
+thresholds:
+  pass_min_score: 7.8
+  conditional_min_score: 6.5
+
+dataroom_checklist:
+  - "Valid local BPO / debt-collection operating licenses in all target jurisdictions"
+  - "Anti-harassment compliance covenant & immediate termination right for regulatory breach"
+  - "100% call-recording retention & buyer audit access rights"
+  - "PDPA / GDPR Data Processing Agreement (DPA) & customer PII tenant isolation"
+  - "ISO/IEC 27001 certification & clean-desk / screen-watermarking controls"
+  - "Transparent commission/rate-card structure with zero hidden pass-through fees"

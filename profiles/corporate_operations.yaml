@@ -1,0 +1,59 @@
+profile_id: corporate_operations
+name: "企业综合运营（多国职场租赁、IT 办公硬件、商旅 TMC 与专业咨询）审查模板"
+version: "1.1.0"
+description: "适用于跨国多主体企业的写字楼租赁与装修、IT 办公设备直采、全球商旅管理（TMC）及法财税专业咨询服务商准入审查。"
+
+red_lines:
+  - code: RL_SANCTIONS
+    name: "国际制裁命中"
+    condition: "sanctions_hits > 0"
+    severity: CRITICAL
+    action: VETO
+  - code: RL_DISHONEST
+    name: "失信被执行人 / 吊销注销"
+    condition: "is_dishonest == true or status_inactive == true"
+    severity: CRITICAL
+    action: VETO
+  - code: RL_SHELL_OPS
+    name: "疑似空壳代理（中国主体参保人数 < 5）"
+    condition: "jurisdiction == 'CN' and insured_headcount < 5"
+    severity: HIGH
+    action: VETO
+  - code: RL_COLLUSION_HIGH
+    name: "围标关联或内部利益冲突命中"
+    condition: "collusion_risk_level == 'HIGH' or internal_coi_hits > 0"
+    severity: CRITICAL
+    action: VETO
+
+scoring_dimensions:
+  - key: entity_stability
+    name: "主体资质与跨区域交付网络"
+    weight: 0.25
+    description: "多国本地开票与履约主体、原厂授权/施工资质、股权清晰无关联冲突"
+  - key: financial_health
+    name: "财务健康度与商务账期弹性"
+    weight: 0.25
+    description: "纳税信用、现金流能力、Net 45-60 账期支持及免租/质保金履约能力"
+  - key: infosec_privacy
+    name: "税务发票合规与数据保密"
+    weight: 0.15
+    description: "签约与开票主体一致（GST/VAT 可抵扣）、员工差旅/财务数据保密条款"
+  - key: technical_delivery
+    name: "全生命周期 TCO 与 SLA 履约"
+    weight: 0.25
+    description: "闭口 BOQ 核价、退租复原上限、3 年全球联保及 TMC 差标自动拦截能力"
+  - key: reputation_esg
+    name: "行业声誉与安全生产记录"
+    weight: 0.10
+    description: "工程安全与环保合规、商业纠纷记录及服务满意度口碑"
+
+thresholds:
+  pass_min_score: 7.2
+  conditional_min_score: 5.8
+
+dataroom_checklist:
+  - "Tax invoice entity alignment & valid local GST/VAT registration proof"
+  - "No WHT Gross-up clause; explicit tax-inclusive or statutory withholding terms"
+  - "Lease reinstatement cap / closed-book BOQ & retention holdback (5%-10%)"
+  - "Capped fee & named partner commitment (for legal/tax/consulting SOWs)"
+  - "Global warranty coverage & standard DPO (Net 45-60) payment alignment"

@@ -1,6 +1,6 @@
 profile_id: it_cloud_ai
 name: "IT 软件 / 云算力 / AI 大模型与 SaaS 供应商资格审查模板"
-version: "1.0.0"
+version: "1.1.0"
 description: "适用于公有云、GPU算力、LLM API、企业级SaaS及数字化外包服务商的跨境间采准入审查。"
 
 red_lines:
@@ -46,7 +46,7 @@ scoring_dimensions:
   - key: technical_delivery
     name: "技术架构、SLA 承诺与交付履约"
     weight: 0.25
-    description: "高可用 SLA 指标、服务积分/赔付机制、同类金融科技或车企案例"
+    description: "高可用 SLA 指标、服务积分/赔付机制、同类金融科技或大型企业案例"
   - key: reputation_esg
     name: "市场口碑与舆情风控"
     weight: 0.10
@@ -57,9 +57,11 @@ thresholds:
   conditional_min_score: 6.0
 
 dataroom_checklist:
-  - "Data Processing Agreement (DPA) & sub-processor notification window"
+  - "Data Processing Agreement (DPA) & sub-processor 30-day prior written notice"
   - "PDPA / GDPR data breach notification SLA (target <= 48-72 hours)"
-  - "Liability cap for data breach & IP indemnification (super-cap vs 12-month fee cap)"
+  - "Liability cap for data breach & IP indemnification (2x-3x super-cap vs >=12-month general cap)"
   - "SOC 2 Type II or ISO/IEC 27001 valid certificate scope & expiry"
   - "Cyber Liability Insurance policy limit & coverage territory"
-  - "Service Level Agreement (SLA) uptime guarantee & service credit remedy"
+  - "Service Level Agreement (SLA) uptime guarantee, service credits & chronic-failure termination right"
+  - "No silent auto-renewal; annual price uplift cap (<= 3%-5% or CPI)"
+  - "Cross-border tax neutrality (no WHT Gross-up clause) & 60-90 day exit data-migration assistance"
