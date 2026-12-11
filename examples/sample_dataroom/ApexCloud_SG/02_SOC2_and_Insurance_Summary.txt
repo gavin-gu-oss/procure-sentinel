@@ -1,0 +1,15 @@
+INFORMATION SECURITY & INSURANCE ATTESTATION PACK
+Vendor: ApexCloud Technologies Pte. Ltd.
+
+[PAGE 1]
+1. SECURITY CERTIFICATIONS
+- ISO/IEC 27001:2022 Certificate No. SG-ISO-2025-88412 (Valid through 2027-08-31). Scope: Cloud Infrastructure Operations and Managed AI Hosting.
+- SOC 2 Type II Audit Report: Audited by Independent CPA Firm for period 2025-04-01 to 2026-03-31. Zero qualified exceptions noted in Security and Availability Trust Services Criteria.
+
+[PAGE 2]
+2. CYBER LIABILITY INSURANCE CERTIFICATE
+- Insurer: Pacific Meridian Insurance (Singapore) Pte. Ltd.
+- Policy Limit: USD 2,000,000 aggregate per policy year (including Network Security, Privacy Liability, and Incident Response).
+- Deductible: USD 50,000 per claim.
+- Territorial Scope: Worldwide excluding OFAC-sanctioned jurisdictions.
+- Expiry Date: 2027-03-31.

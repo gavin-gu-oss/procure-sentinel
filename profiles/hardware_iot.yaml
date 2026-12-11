@@ -1,0 +1,58 @@
+profile_id: hardware_iot
+name: "车载硬件 / IoT 终端与渠道交付服务商审查模板"
+version: "1.0.0"
+description: "适用于车载智能硬件、T-Box/OBD终端、线下安装交付及备件维保服务商的 TCO 与履约能力审查。"
+
+red_lines:
+  - code: RL_SANCTIONS
+    name: "国际制裁与出口管制命中"
+    condition: "sanctions_hits > 0"
+    severity: CRITICAL
+    action: VETO
+  - code: RL_DISHONEST
+    name: "失信被执行人 / 经营异常吊销"
+    condition: "is_dishonest == true or status_inactive == true"
+    severity: CRITICAL
+    action: VETO
+  - code: RL_HEADCOUNT_HW
+    name: "交付团队规模不足（中国主体参保人数 < 20）"
+    condition: "jurisdiction == 'CN' and insured_headcount < 20"
+    severity: HIGH
+    action: VETO
+  - code: RL_COLLUSION_HIGH
+    name: "同批次围标关联或内部利益冲突"
+    condition: "collusion_risk_level == 'HIGH' or internal_coi_hits > 0"
+    severity: CRITICAL
+    action: VETO
+
+scoring_dimensions:
+  - key: entity_stability
+    name: "主体资质与质量认证"
+    weight: 0.20
+    description: "成立年限、实缴资本、IATF16949/ISO9001/CCC 等认证"
+  - key: financial_health
+    name: "供应链抗压与资金实力"
+    weight: 0.25
+    description: "备货垫资能力、司法纠纷密度、应付账款履约记录"
+  - key: infosec_privacy
+    name: "终端安全与合规准入"
+    weight: 0.15
+    description: "车载数据加密、OTA 安全与目的地法规认证"
+  - key: technical_delivery
+    name: "制造产能、安装网点与售后备件韧性"
+    weight: 0.30
+    description: "良率、备品备件池、跨区域安装人天与 RMA 响应时效"
+  - key: reputation_esg
+    name: "行业交付口碑与质量事故舆情"
+    weight: 0.10
+    description: "批量召回、质量投诉、渠道断供历史"
+
+thresholds:
+  pass_min_score: 7.5
+  conditional_min_score: 6.0
+
+dataroom_checklist:
+  - "Hardware warranty period, DOA replacement terms & spare parts pool commitment"
+  - "Product liability insurance & recall cost allocation"
+  - "Quality certifications (CCC / CE / FCC / IATF 16949) validity"
+  - "Installation man-day pricing & regional service coverage SLA"

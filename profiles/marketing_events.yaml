@@ -1,0 +1,58 @@
+profile_id: marketing_events
+name: "市场营销 / 国内外会展与专业咨询服务商审查模板"
+version: "1.0.0"
+description: "适用于国内外车展/峰会搭建、品牌代理、数字投放及管理咨询机构，重点防控围标串标与垫资跑路风险。"
+
+red_lines:
+  - code: RL_SANCTIONS
+    name: "国际制裁命中"
+    condition: "sanctions_hits > 0"
+    severity: CRITICAL
+    action: VETO
+  - code: RL_DISHONEST
+    name: "失信被执行人 / 吊销注销"
+    condition: "is_dishonest == true or status_inactive == true"
+    severity: CRITICAL
+    action: VETO
+  - code: RL_SHELL_MKT
+    name: "皮包代理公司（中国主体参保人数 < 5）"
+    condition: "jurisdiction == 'CN' and insured_headcount < 5"
+    severity: HIGH
+    action: VETO
+  - code: RL_COLLUSION_HIGH
+    name: "围标关联（共用高管/地址/电话）或内部利益冲突"
+    condition: "collusion_risk_level == 'HIGH' or internal_coi_hits > 0"
+    severity: CRITICAL
+    action: VETO
+
+scoring_dimensions:
+  - key: entity_stability
+    name: "主体合规与股权透明度"
+    weight: 0.25
+    description: "实控人穿透、关联企业数量、无隐蔽利益输送"
+  - key: financial_health
+    name: "垫资现金流与税务合规"
+    weight: 0.25
+    description: "税务信用评级、劳务纠纷、欠薪欠款诉讼风险"
+  - key: infosec_privacy
+    name: "知识产权归属与客户数据保护"
+    weight: 0.15
+    description: "创意素材版权担保、活动线索数据合规"
+  - key: technical_delivery
+    name: "实绩案例与跨国执行能力"
+    weight: 0.25
+    description: "同类大型活动/海外展台执行合同证明与团队配置"
+  - key: reputation_esg
+    name: "行业声誉与舆情健康度"
+    weight: 0.10
+    description: "供应商投诉、环保搭建合规与公关负面"
+
+thresholds:
+  pass_min_score: 7.2
+  conditional_min_score: 5.8
+
+dataroom_checklist:
+  - "IP ownership transfer & third-party font/image copyright indemnity"
+  - "Subcontracting restrictions & on-site safety liability insurance"
+  - "Verifiable historical contract execution proof (redacted POs / acceptance sign-offs)"
+  - "Payment milestone alignment & tax invoice compliance"

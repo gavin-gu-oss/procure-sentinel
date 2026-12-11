@@ -1,0 +1,65 @@
+profile_id: it_cloud_ai
+name: "IT 软件 / 云算力 / AI 大模型与 SaaS 供应商资格审查模板"
+version: "1.0.0"
+description: "适用于公有云、GPU算力、LLM API、企业级SaaS及数字化外包服务商的跨境间采准入审查。"
+
+red_lines:
+  - code: RL_SANCTIONS
+    name: "国际制裁或高危名单命中"
+    condition: "sanctions_hits > 0"
+    severity: CRITICAL
+    action: VETO
+  - code: RL_DISHONEST
+    name: "失信被执行人 / 吊销注销"
+    condition: "is_dishonest == true or status_inactive == true"
+    severity: CRITICAL
+    action: VETO
+  - code: RL_SHELL_COMPANY
+    name: "疑似空壳公司（中国主体参保人数低于阈值）"
+    condition: "jurisdiction == 'CN' and insured_headcount < 10"
+    severity: HIGH
+    action: VETO
+  - code: RL_YOUNG_ENTITY
+    name: "成立年限不足 1 年（特殊创新豁免需特批）"
+    condition: "operating_years < 1.0"
+    severity: MEDIUM
+    action: FLAG_REVIEW
+  - code: RL_COLLUSION_HIGH
+    name: "发现同批次围标关联或内部利益冲突"
+    condition: "collusion_risk_level == 'HIGH' or internal_coi_hits > 0"
+    severity: CRITICAL
+    action: VETO
+
+scoring_dimensions:
+  - key: entity_stability
+    name: "主体合规与存续稳定性"
+    weight: 0.20
+    description: "工商状态、成立年限、实缴资本/参保规模、国际制裁及股权清晰度"
+  - key: financial_health
+    name: "财务韧性与持续经营能力"
+    weight: 0.15
+    description: "涉诉标的占比、被执行记录、现金流与审计报告稳健度"
+  - key: infosec_privacy
+    name: "信息安全、数据隐私与保险保障"
+    weight: 0.30
+    description: "ISO27001/SOC2 Type II、PDPA/GDPR 合规、DPA 条款、数据跨境及网络安全险"
+  - key: technical_delivery
+    name: "技术架构、SLA 承诺与交付履约"
+    weight: 0.25
+    description: "高可用 SLA 指标、服务积分/赔付机制、同类金融科技或车企案例"
+  - key: reputation_esg
+    name: "市场口碑与舆情风控"
+    weight: 0.10
+    description: "公网数据泄露记录、AI/云停服事件、裁员欠薪及合规治理口碑"
+
+thresholds:
+  pass_min_score: 7.5
+  conditional_min_score: 6.0
+
+dataroom_checklist:
+  - "Data Processing Agreement (DPA) & sub-processor notification window"
+  - "PDPA / GDPR data breach notification SLA (target <= 48-72 hours)"
+  - "Liability cap for data breach & IP indemnification (super-cap vs 12-month fee cap)"
+  - "SOC 2 Type II or ISO/IEC 27001 valid certificate scope & expiry"
+  - "Cyber Liability Insurance policy limit & coverage territory"
+  - "Service Level Agreement (SLA) uptime guarantee & service credit remedy"

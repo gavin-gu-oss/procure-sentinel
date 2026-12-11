@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "procure-sentinel"
+version = "0.1.0"
+description = "Cross-border indirect procurement vendor qualification, collusion graph detection, and zero-hallucination data room due diligence engine."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "ProcureSentinel Contributors"}
+]
+keywords = ["procurement", "vendor-due-diligence", "mcp", "compliance", "kyb", "supply-chain"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "pyyaml>=6.0",
+    "openpyxl>=3.1.0",
+    "pypdf>=4.0.0",
+]
+
+[project.optional-dependencies]
+live = [
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+]
+
+[project.scripts]
+procure-sentinel = "procure_sentinel.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["procure_sentinel*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

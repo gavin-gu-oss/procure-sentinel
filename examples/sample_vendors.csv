@@ -1,0 +1,7 @@
+vendor_id,vendor_name,registration_id,country_hint,category,submitted_contact_phone,submitted_contact_email,submitted_address,dataroom_dir
+V001,ApexCloud Technologies Pte. Ltd.,201912345K,SG,it_cloud_ai,+65-6800-1100,legal@apexcloud.example.sg,"10 Marina Boulevard #18-01, Singapore 018983",examples/sample_dataroom/ApexCloud_SG
+V002,上海云擎智算科技有限公司,91310115MA1K4001XX,CN,it_cloud_ai,021-50881234,bid@yunqing-ai.example.cn,上海市浦东新区张江高科技园区科苑路88号3楼,
+V003,上海星澜数科有限公司,91310115MA1K4002YY,CN,it_cloud_ai,021-50881234,sales@xinglan-data.example.cn,上海市浦东新区张江高科技园区科苑路88号3楼,
+V004,杭州极速微链咨询工作室,91330106MA2H9999ZZ,CN,it_cloud_ai,0571-88990011,hi@jisuweilian.example.cn,杭州市西湖区文三路100号,
+V005,Meridian Global AI Systems Inc.,US-DE-7788990,US,it_cloud_ai,+1-415-555-0199,rfp@meridian-ai.example.com,"548 Market St, San Francisco, CA 94104",
+V006,ShadowBridge Holdings Ltd.,VG-BVI-991022,GLOBAL,it_cloud_ai,+44-20-7946-0999,ops@shadowbridge.example.org,"Road Town, Tortola, BVI",

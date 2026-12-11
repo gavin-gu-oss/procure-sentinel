@@ -1,0 +1,23 @@
+MASTER SERVICES AGREEMENT & DATA PROCESSING ADDENDUM (DRAFT)
+Vendor: ApexCloud Technologies Pte. Ltd. (UEN: 201912345K)
+Jurisdiction: Republic of Singapore
+
+[PAGE 1]
+1. SERVICE LEVEL AGREEMENT (SLA)
+ApexCloud guarantees a Monthly Uptime Percentage of 99.95% for core GPU inference and managed API endpoints. If Monthly Uptime falls below 99.95%, Customer is eligible for service credits equal to 10% of the monthly subscription fee; below 99.0%, credits increase to 25%. Service credits constitute Customer's sole and exclusive remedy for service unavailability.
+
+2. FEES AND PAYMENT TERMS
+Invoices are payable within Net 30 days. Late payments accrue interest at 1.5% per month.
+
+[PAGE 2]
+3. DATA PROCESSING ADDENDUM (DPA) & PRIVACY COMPLIANCE
+3.1 Regulatory Scope: ApexCloud processes Customer Personal Data in accordance with the Singapore Personal Data Protection Act (PDPA) and EU GDPR where applicable.
+3.2 Breach Notification: In the event of a confirmed Personal Data Breach, ApexCloud shall notify Customer without undue delay and no later than 72 hours after becoming aware of the breach.
+3.3 Sub-processors: ApexCloud may engage third-party sub-processors without prior written notice to Customer, provided ApexCloud updates its public webpage annually.
+3.4 Cross-border Transfer: Data may be replicated to backup clusters in US-West and Tokyo regions unless Customer purchases the Dedicated Regional Residency Add-on.
+
+[PAGE 3]
+4. LIMITATION OF LIABILITY AND INDEMNIFICATION
+4.1 General Cap: Except for willful misconduct, each party's aggregate cumulative liability arising out of or related to this Agreement shall not exceed the total fees actually paid by Customer during the six (6) months immediately preceding the first incident giving rise to liability.
+4.2 Data Breach Exclusion: Neither party shall be liable for indirect, incidental, or consequential damages, and regulatory fines resulting from a data breach remain strictly subject to the General Cap in Section 4.1 with no super-cap exception.
+4.3 IP Indemnity: ApexCloud will defend Customer against third-party intellectual property infringement claims arising from unmodified use of the Platform.
