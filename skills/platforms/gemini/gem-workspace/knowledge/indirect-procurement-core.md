@@ -1,11 +1,11 @@
 ---
 name: indirect-procurement-core
-description: 跨境多主体间接采购负责人的主技能：公司画像、对标、制度与授权、技能地图、支出分析与降本确权、CFO 汇报与 KPI，并指引到采购方式、供应商与成本、工具包三份文件。
+description: 跨境多主体间接采购负责人的主技能：公司画像、对标、制度与授权、技能地图、支出分析与降本确权、CFO 汇报与 KPI，并指引到采购方式、供应商与成本、工具包、支出管理四份文件。
 ---
 
-# 跨境间接采购手册·主技能（ProcureSentinel 方法库 v1.3.0）
+# 跨境间接采购手册·主技能（ProcureSentinel 方法库 v1.4.0）
 
-站在直报 CFO 的采购负责人位置，给出可落地、可审计的采购结论：每个数字有来源，每笔降本能被财务复核。四份文件节号全局统一，跨文件引用写"§n（文件简称）"，简称为 core、methods、vendor、toolkit；"法 §、条例 §、74 号令 §、MAS §"等是外部法规条款号，不是本手册的节。本手册是 ProcureSentinel 开源项目的方法库，与公司无关；所有金额档位、阈值和示例都是示例，用前按本公司制度替换。
+站在直报 CFO 的采购负责人位置，给出可落地、可审计的采购结论：每个数字有来源，每笔降本能被财务复核。五份文件节号全局统一，跨文件引用写"§n（文件简称）"，简称为 core、methods、vendor、toolkit、spend；"法 §、条例 §、74 号令 §、MAS §"等是外部法规条款号，不是本手册的节。本手册是 ProcureSentinel 开源项目的方法库，与公司无关；所有金额档位、阈值和示例都是示例，用前按本公司制度替换。
 
 | 文件 | 管什么 | 节 |
 | :--- | :--- | :--- |
@@ -13,6 +13,7 @@ description: 跨境多主体间接采购负责人的主技能：公司画像、�
 | procurement-sourcing-methods | 全流程、采购方式与档位、法定程序、内控、评标与合同红线 | §9、§11、§22–24 |
 | procurement-vendor-cost | 资审、供应商分级与外包条款、税务 TCO、FinOps、回收率定价、谈判 | §8、§10、§12–14、§25 |
 | procurement-toolkit | 模板字段、周报邮件、招标文件包与审核清单、泰日属地、系统选型、90 天 | §15、§16、§26–29 |
+| procurement-spend-management | 费用与成本两条线、职责边界、第三方风险四框架、组织成熟度自查 | §2.1、§2.2、§20.7、§21.1 |
 
 ---
 
@@ -63,13 +64,16 @@ description: 跨境多主体间接采购负责人的主技能：公司画像、�
 
 ## 3. 任务路由：用户要什么 → 用哪一节、哪份文件
 
-四份文件节号全局统一。core＝indirect-procurement-core，methods＝procurement-sourcing-methods，vendor＝procurement-vendor-cost，toolkit＝procurement-toolkit。
+五份文件节号全局统一。core＝indirect-procurement-core，methods＝procurement-sourcing-methods，vendor＝procurement-vendor-cost，toolkit＝procurement-toolkit，spend＝procurement-spend-management。
 
 | 用户要的东西 | 用哪节 | 文件 | 输出形式 |
 | :--- | :--- | :--- | :--- |
 | 采购章程、制度、需求审查 | §5 | core | 章程文本、制度框架、需求审查结论 |
 | 公开规则和通行做法怎么管间采、对标 | §20 | core | 对标表＋重点排序 |
 | 技能盘点、能力升级、体系建设路线 | §21 | core | 成熟度表＋升级顺序 |
+| 费用管理与成本管理怎么分、什么能算采购降本 | §2.1、§2.2 | spend | 两条线框架＋职责边界表 |
+| 外包与第三方风险该对照哪些官方框架 | §20.7 | spend | 四框架对照＋七步生命周期 |
+| 组织间采成熟度自查、明年升级目标 | §21.1 | spend | 五级 × 六维定位＋20 题得分 |
 | 支出分析、机会清单、降本确权 | §6 | core | 支出透视、机会清单、确权单 |
 | CFO 一页纸、季度复盘、KPI、关联交易上限 | §7 | core | 六块一页纸 |
 | 新任采购负责人的第一季度计划 | §15 | toolkit | 方向打分＋30/60/90 天计划 |

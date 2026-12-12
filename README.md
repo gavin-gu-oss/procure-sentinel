@@ -87,7 +87,7 @@ open outputs/demo/screening_matrix.xlsx   # macOS
 
 ## 采购方法库与多平台导入包（v1.3.0 新增）
 
-资审引擎之外，`skills/` 提供一套可直接导入 AI 助手的跨境间接采购方法库，四份文件，节号 §0–§29 全局统一：
+资审引擎之外，`skills/` 提供一套可直接导入 AI 助手的跨境间接采购方法库，五份文件（v1.4.0 加支出管理扩展），节号 §0–§29 全局统一：
 
 | 文件 | 管什么 |
 | :--- | :--- |
@@ -95,6 +95,7 @@ open outputs/demo/screening_matrix.xlsx   # macOS
 | `skills/procurement-sourcing-methods.md` | 需求到付款 12 步、招标/询比价/竞价/竞争性谈判/直接委托的适用条件与档位、境内招投标法定程序、内控、评标与合同红线 |
 | `skills/procurement-vendor-cost.md` | 七类供应商资审、分级与外包合同条款、跨境税务 TCO、云与大模型成本、回收率付费、英文谈判 |
 | `skills/procurement-toolkit.md` | 台账模板字段、周报与邮件、招标文件包与审核清单、泰国与日本属地要点、系统选型、新任负责人 90 天计划 |
+| `skills/procurement-spend-management.md` | 支出管理扩展：费用管理与成本管理两条线、单位成本口径、采购降本职责边界、第三方风险四框架（BCBS d605、SR 23-4、141 号文、DORA）与七步生命周期、组织成熟度五级六维与 20 道自查题 |
 
 * **用前先填公司画像**：按 core §1 的九项在本地写 `private_config/company-profile.md`（已被 `.gitignore` 拦截），再提供给助理。手册里的审批档位均为示例，待替换为本公司 DOA。
 * **三平台导入包**：`skills/platforms/` 下有 Claude 技能、ChatGPT 自定义 GPT、Gemini 技能与 Gem 的导入文件，由 `python3 scripts/build_platforms.py --zip outputs/skill-zips` 生成，导入步骤见各平台的 `导入步骤.md`。
@@ -126,7 +127,7 @@ open outputs/demo/screening_matrix.xlsx   # macOS
 * `procure_sentinel/reports/` — 交互式 HTML 风险看板、多 Sheet 样式化 Excel 导出器、审批留痕 Markdown 编译器
 * `procure_sentinel/mcp_server/` — 标准 stdio JSON-RPC 2.0 MCP Server
 * `skill/SKILL.md` — Agent Skill 清单文件
-* `skills/` — 四份采购方法手册与 `skills/platforms/` 三平台导入包
+* `skills/` — 五份采购方法手册与 `skills/platforms/` 三平台导入包
 * `templates/` — 11 张 CSV 台账模板（虚构示例行）
 * `scripts/build_platforms.py`、`scripts/recovery_model.py` — 导入包生成与回收率付费测算
 * `scripts/push_to_github.sh` — 含隐私自检与自动单测的一键推送 GitHub 脚本

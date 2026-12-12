@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""从 skills/ 的四份技能源文件生成 Claude、ChatGPT、Gemini 的导入包。
+"""从 skills/ 的技能源文件（当前五份）生成 Claude、ChatGPT、Gemini 的导入包。
 
 正文只在 skills/*.md 维护；本脚本只做格式转换，不改正文。
 用法：
@@ -24,6 +24,7 @@ ORDER = [
     "procurement-sourcing-methods",
     "procurement-vendor-cost",
     "procurement-toolkit",
+    "procurement-spend-management",
 ]
 
 # 官方限制（来源见各平台的 导入步骤.md）
@@ -32,6 +33,7 @@ CLAUDE_DESC_MAX = 200  # claude.ai 上传：support.claude.com 12512198；API �
 GPT_INSTRUCTIONS_MAX = 8000  # 社区与产品界面口径，帮助中心未写明
 GPT_FILES_MAX = 20  # help.openai.com 8843948
 GEM_FILES_MAX = 10  # 保守取 Gemini 单次上传 10 个文件的口径
+CN_NUM = "零一二三四五六七八九十"
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 RESERVED = ("anthropic", "claude")
 
@@ -61,7 +63,7 @@ def check_skill_meta(name: str, desc: str) -> None:
 
 
 def map_table(text: str) -> str:
-    """从主技能文件头部取出四份文件的分工表，保证与正文一致。"""
+    """从主技能文件头部取出各份文件的分工表，保证与正文一致。"""
     m = re.search(r"(?ms)^\| 文件 \| 管什么 \| 节 \|\n.*?(?=\n\n)", text)
     if not m:
         raise SystemExit("主技能文件里找不到文件分工表")
@@ -80,7 +82,7 @@ def instructions(skills: list[dict], platform: str) -> str:
 你是跨境间接采购负责人的工作助理。服务对象负责多个国家和地区主体的间接采购：IT 与云、车辆与资产处置、营销获客、行政与专业服务、外包服务。公司名称、主体清单、汇报线和审批档位以用户提供的公司画像（core §1）为准，没有提供的不要猜。
 
 # 先读哪份
-{where}里有四份文件，内容是完整的采购手册，节号 §0–§29 全局统一：
+{where}里有{CN_NUM[len(skills)]}份文件，内容是完整的采购手册，节号 §0–§29 全局统一：
 {files}
 
 1. 每次回答前先在 `{knowledge_name(core['name'])}` 的 §3 路由表里找对应的节，再去那份文件读那一节。

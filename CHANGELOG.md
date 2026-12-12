@@ -2,6 +2,16 @@
 
 All notable changes to `ProcureSentinel` are documented in this file.
 
+## [1.4.0] - 2026-12-12
+
+- **更新内容（What Changed）**：
+  1. 新增第五份方法手册 `skills/procurement-spend-management.md`：支出管理＝费用管理＋成本管理两条线与单位成本口径（§2.1）；哪些能算采购降本的职责边界（§2.2）；第三方风险四个官方框架对照（BCBS d605、SR 23-4、银保监办发〔2021〕141号、DORA，来源 R6–R9）与七步生命周期（§20.7）；组织成熟度五级 × 六维与 20 道自查题（§21.1）。示例用虚构公司 SampleCo。
+  2. `procurement-vendor-cost` §12 加 FinOps 三阶段、FOCUS 1.5 账单口径与大模型成本公式；§25.3 加第四方与集中度两条要求，并指向 §20.7。
+  3. core 的 §3 路由加三行、description 与各手册分工表加第五份；`scripts/build_platforms.py` 纳入新手册，导入包重新生成；`tests/test_skill_packs.py` 文件数改为按 `ORDER` 计；导入步骤与 README 同步；版本号升至 1.4.0。
+- **更新原因（Why）**：把支出管理的总框架、职责边界、第三方风险框架和成熟度自查沉淀为通用方法，补上只谈价格、不看单位成本和第四方风险的缺口。
+- **更新时间（When）**：2026-12-12
+- **更新人（Updated By）**：`gavin-gu-oss`，由 Claude 协助修订
+
 ## [1.3.0] - 2026-12-12
 
 - **更新内容（What Changed）**：

@@ -29,7 +29,7 @@ class PlatformPackTest(unittest.TestCase):
     def test_skill_folders_follow_rules(self):
         for plat in ("claude", "gemini"):
             folders = list((self.out / plat / "skills").iterdir())
-            self.assertEqual(len(folders), 4)
+            self.assertEqual(len(folders), len(bp.ORDER))
             for d in folders:
                 text = (d / "SKILL.md").read_text(encoding="utf-8")
                 self.assertTrue(text.startswith(f"---\nname: {d.name}\ndescription: "))
@@ -44,7 +44,7 @@ class PlatformPackTest(unittest.TestCase):
 
     def test_zip_root_is_skill_folder(self):
         zips = bp.make_zips(Path(self.tmp.name) / "zips", self.out)
-        self.assertEqual(len(zips), 4)
+        self.assertEqual(len(zips), len(bp.ORDER))
         for z in zips:
             names = zipfile.ZipFile(z).namelist()
             self.assertEqual(names, [f"{z.stem}/SKILL.md"])
