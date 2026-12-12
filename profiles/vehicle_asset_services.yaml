@@ -1,3 +1,4 @@
+# 1.5.0 补充：本模板属于金融行业包（资产金融子包），非金融企业通常用不到；见 skills/procurement-industry-packs.md §30.4、§31.1。
 profile_id: vehicle_asset_services
 name: "车辆与资产服务（车况评估、拖车收车、拍卖处置、车辆保险与 GPS 追踪）审查模板"
 version: "1.2.0"

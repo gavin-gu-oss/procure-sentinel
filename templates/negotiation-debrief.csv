@@ -1,0 +1,2 @@
+debrief_id,date,category,vendor_id,amount_band,our_batna_tco,target_price,walk_away_price,opening_price,final_price,currency,terms_targets,terms_results,concessions_given,concessions_received,counterpart_tactics,what_worked,what_did_not,next_time,author
+ND-0001,2027-03-10,SaaS,V01,100k-500k,410000,360000,395000,450000,372000,USD,Net 60; price hold 3 years,Net 45; price hold 2 years,3-year term,7% off list plus 2-year hold,Quarter-end deadline,Credible alternative quote,Opened price hold too late,Raise price hold in first round,P01

@@ -1,0 +1,2 @@
+qbr_id,quarter,vendor_id,tier,sla_result,quality_result,delivery_result,compliance_result,spend_vs_commit_pct,open_issues,fourth_party_changes,improvement_ideas,gainshare_proposal,action_items,owner,due_date
+QBR-0001,2027-Q1,V01,Strategic,99.6% vs 99.5% target,2 defects,On time,No findings,92,1,None,Consolidate two licences,50/50 on first-year saving,Run licence clean-up,P01,2027-05-15

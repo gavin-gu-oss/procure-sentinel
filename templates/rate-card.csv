@@ -1,0 +1,2 @@
+rate_card_id,vendor_id,legal_entity,role,seniority,rate,rate_unit,currency,tax_included,max_senior_mix_pct,annual_increase_cap_pct,expenses_rule,valid_from,valid_to,notes
+RC-0001,V01,SampleCo SG Pte. Ltd.,Software engineer,Senior,600,day,USD,N,20,3,Actuals capped at 5% of fees,2027-01-01,2027-12-31,Example row only

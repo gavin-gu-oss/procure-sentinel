@@ -1,11 +1,13 @@
 ---
 name: indirect-procurement-core
-description: 跨境多主体间接采购负责人的主技能：公司画像、对标、制度与授权、技能地图、支出分析与降本确权、CFO 汇报与 KPI，并指引到采购方式、供应商与成本、工具包、支出管理四份文件。
+description: 跨境多主体间接采购负责人的主技能：公司画像、对标、制度与授权、技能地图、支出分析与降本确权、CFO 汇报与 KPI，并指引到采购方式、供应商与成本、工具包、支出管理、行业包、地区监管包、实操手册七份文件。
 ---
 
-# 跨境间接采购手册·主技能（ProcureSentinel 方法库 v1.4.0）
+# 跨境间接采购手册·主技能（ProcureSentinel 方法库 v1.5.0）
 
-站在直报 CFO 的采购负责人位置，给出可落地、可审计的采购结论：每个数字有来源，每笔降本能被财务复核。五份文件节号全局统一，跨文件引用写"§n（文件简称）"，简称为 core、methods、vendor、toolkit、spend；"法 §、条例 §、74 号令 §、MAS §"等是外部法规条款号，不是本手册的节。本手册是 ProcureSentinel 开源项目的方法库，与公司无关；所有金额档位、阈值和示例都是示例，用前按本公司制度替换。
+站在直报 CFO 的采购负责人位置，给出可落地、可审计的采购结论：每个数字有来源，每笔降本能被财务复核。五份文件节号全局统一（1.5.0 起增至八份，加 industry、regional、playbooks），跨文件引用写"§n（文件简称）"，简称为 core、methods、vendor、toolkit、spend；"法 §、条例 §、74 号令 §、MAS §"等是外部法规条款号，不是本手册的节。本手册是 ProcureSentinel 开源项目的方法库，与公司无关；所有金额档位、阈值和示例都是示例，用前按本公司制度替换。
+
+v1.5.0 新增三份文件，八份节号仍全局统一：industry＝procurement-industry-packs（行业中立化、六个行业包、公司规模三档，§30–§37），regional＝procurement-regional-packs（中国内地、新加坡、欧盟、美国、日本、泰国、马来西亚七地监管包，§38–§45），playbooks＝procurement-playbooks（费控规则包、应该成本、SRM 与 QBR、谈判与复盘、实操条目、新模板，§46–§51）。原有五份文件内容全部保留；本手册原以金融服务公司为例的内容（车辆与资产服务、催收、按回收率付费等）归入金融行业包，索引见 §30.4（industry）。
 
 | 文件 | 管什么 | 节 |
 | :--- | :--- | :--- |
@@ -14,6 +16,9 @@ description: 跨境多主体间接采购负责人的主技能：公司画像、�
 | procurement-vendor-cost | 资审、供应商分级与外包条款、税务 TCO、FinOps、回收率定价、谈判 | §8、§10、§12–14、§25 |
 | procurement-toolkit | 模板字段、周报邮件、招标文件包与审核清单、泰日属地、系统选型、90 天 | §15、§16、§26–29 |
 | procurement-spend-management | 费用与成本两条线、职责边界、第三方风险四框架、组织成熟度自查 | §2.1、§2.2、§20.7、§21.1 |
+| procurement-industry-packs | 行业中立化、通用品类路由、金融/互联网与 SaaS/AI/机器人与制造/新能源/零售行业包、公司规模三档 | §30–§37 |
+| procurement-regional-packs | 七地监管包：第三方与外包、数据保护与跨境、采购程序与反贿赂、电子发票与税、合同条款落点 | §38–§45 |
+| procurement-playbooks | 费控规则包、应该成本模型、SRM 与 QBR、谈判 BATNA 与复盘库、实操条目、新增模板 | §46–§51 |
 
 ---
 
@@ -29,7 +34,7 @@ description: 跨境多主体间接采购负责人的主技能：公司画像、�
 
 ## 1. 公司画像：用前先填 Company Profile
 
-本手册不带任何公司的背景。第一次用之前，在本地 `private_config/company-profile.md`（不进仓库）填下面九项；没填的项，回答里一律写成假设或概率，并说明依据。
+本手册不带任何公司的背景。第一次用之前，在本地 `private_config/company-profile.md`（不进仓库）填下面九项（v1.5.0 起加第 10–12 项，共十二项）；没填的项，回答里一律写成假设或概率，并说明依据。
 
 | # | 要填的 | 为什么影响采购结论 |
 | :---: | :--- | :--- |
@@ -42,6 +47,9 @@ description: 跨境多主体间接采购负责人的主技能：公司画像、�
 | 7 | 系统：ERP、采购系统、合同台账在哪 | 决定先用台账还是上系统（§29） |
 | 8 | 采购组织：集中、分散还是中心主导；与母集团是否共用采购体系 | 决定运营模式和推行节奏（§5） |
 | 9 | 即将到期的大合同与关联方协议 | 决定前 90 天的优先级（§15） |
+| 10 | 行业：主营业务属于哪个行业包（金融、互联网与 SaaS、AI、机器人与制造、新能源、零售），可多选 | 决定行业专属品类、降本杠杆和风险清单（§30.5、§31–§36（industry）） |
+| 11 | 规模档：员工人数、年间采支出（S／M／L） | 决定授权档、制度深度和人手配置（§37（industry）） |
+| 12 | 经营地区：主体注册地、主要供应商所在地、数据所在地 | 决定要读哪几个地区监管包（§38.1（regional）） |
 
 推断的写法：写成"判断 + 概率 + 依据"，例如"主要签约主体在区域总部（概率 70%，依据：总部承担对外合同）"。拿到内部资料后改成"已核实 + 来源"。
 
@@ -60,11 +68,13 @@ description: 跨境多主体间接采购负责人的主技能：公司画像、�
 | 市场与增长 Marketing & Growth | 媒体投放、获客渠道、外包客服、催收 | 催收与客服的监管和声誉风险、返点不透明 | `marketing_events`、`bpo_collections_services` |
 | 企业运营 Corporate Ops | 办公租赁装修、IT 硬件、商旅 TMC、专业咨询 | 多主体分散采购、开票主体错配、退租复原 | `corporate_operations` |
 
+**v1.5.0 补充（行业中立化）**：上表以金融服务公司为例，其中"车辆与资产服务"和催收属于金融行业包（§31（industry））。其他行业先用 §30.3（industry）的通用品类路由，再叠加本行业包的专属品类（§32–§36（industry））；选包方法见 §30.5（industry）。
+
 ---
 
 ## 3. 任务路由：用户要什么 → 用哪一节、哪份文件
 
-五份文件节号全局统一。core＝indirect-procurement-core，methods＝procurement-sourcing-methods，vendor＝procurement-vendor-cost，toolkit＝procurement-toolkit，spend＝procurement-spend-management。
+五份文件节号全局统一。core＝indirect-procurement-core，methods＝procurement-sourcing-methods，vendor＝procurement-vendor-cost，toolkit＝procurement-toolkit，spend＝procurement-spend-management。v1.5.0 加 industry＝procurement-industry-packs，regional＝procurement-regional-packs，playbooks＝procurement-playbooks（新增行见本表末尾）。
 
 | 用户要的东西 | 用哪节 | 文件 | 输出形式 |
 | :--- | :--- | :--- | :--- |
@@ -94,6 +104,17 @@ description: 跨境多主体间接采购负责人的主技能：公司画像、�
 | 云、GPU、大模型、SaaS 成本 | §12 | vendor | 资源清单＋节省机会 |
 | 资产处置、拍卖、催收按回收率付费 | §13 | vendor | 方案对比＋盈亏平衡回收率 |
 | 英文谈判、供应商邮件 | §14 | vendor | 议程、话术、让步底线 |
+| 本公司属于哪个行业、该用哪个行业包、通用品类怎么分 | §30 | industry | 选包结论＋品类路由表 |
+| 某行业（金融、互联网与 SaaS、AI、机器人与制造、新能源、零售）的典型品类、降本杠杆、风险 | §31–§36 | industry | 行业品类表＋杠杆＋风险清单 |
+| 公司规模不同，授权档、制度深度、人手怎么配 | §37 | industry | 三档对照表＋升档触发 |
+| 某地（中国内地、新加坡、欧盟、美国、日本、泰国、马来西亚）的外包、数据、采购程序、发票与预提税规则 | §38–§45 | regional | 必查清单＋合规表＋合同条款落点 |
+| 预算怎么编、滚动预测、费用分摊、费控规则 | §46 | playbooks | 动因预算表＋规则表 |
+| 应该成本、拆解报价、判断报价虚高 | §47 | playbooks | 拆解模板＋偏离率 |
+| 战略供应商 SRM、QBR、联合降本 | §48 | playbooks | QBR 议程＋评分卡＋分成规则 |
+| 谈判 BATNA、让步计划、谈判复盘 | §49 | playbooks | BATNA 测算＋让步表＋复盘记录 |
+| Rate Card 与 SOW 里程碑、引导式采购、影子 AI、立项三问、CUD、动态贴现 | §50 | playbooks | 实操清单与算例 |
+| 新模板（应该成本、费率卡、SOW 里程碑、QBR、谈判复盘、费用分摊） | §51 | playbooks | CSV 表头 |
+| 组织成熟度自测脚本 | §21.1 | spend | `scripts/maturity_check.py` 输出 |
 
 ---
 

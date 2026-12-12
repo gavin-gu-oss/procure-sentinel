@@ -3,6 +3,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
 
+中文 | [English](README.en.md)
+
 **ProcureSentinel** 是一款专为**跨境企业与金融科技间接采购（Indirect Procurement）**设计的模块化供应商资格审查开源引擎。它融合了批量工商征信初筛、国际制裁排查、围标与关联交易图谱碰撞、短名单资料包零幻觉全文审阅、以及公网舆情补全五大核心能力。
 
 ---
@@ -87,7 +89,7 @@ open outputs/demo/screening_matrix.xlsx   # macOS
 
 ## 采购方法库与多平台导入包（v1.3.0 新增）
 
-资审引擎之外，`skills/` 提供一套可直接导入 AI 助手的跨境间接采购方法库，五份文件（v1.4.0 加支出管理扩展），节号 §0–§29 全局统一：
+资审引擎之外，`skills/` 提供一套可直接导入 AI 助手的跨境间接采购方法库，五份文件（v1.4.0 加支出管理扩展），节号 §0–§29 全局统一；v1.5.0 起增至八份，加行业包、地区监管包、实操手册，节号扩到 §0–§51：
 
 | 文件 | 管什么 |
 | :--- | :--- |
@@ -96,10 +98,16 @@ open outputs/demo/screening_matrix.xlsx   # macOS
 | `skills/procurement-vendor-cost.md` | 七类供应商资审、分级与外包合同条款、跨境税务 TCO、云与大模型成本、回收率付费、英文谈判 |
 | `skills/procurement-toolkit.md` | 台账模板字段、周报与邮件、招标文件包与审核清单、泰国与日本属地要点、系统选型、新任负责人 90 天计划 |
 | `skills/procurement-spend-management.md` | 支出管理扩展：费用管理与成本管理两条线、单位成本口径、采购降本职责边界、第三方风险四框架（BCBS d605、SR 23-4、141 号文、DORA）与七步生命周期、组织成熟度五级六维与 20 道自查题 |
+| `skills/procurement-industry-packs.md`（v1.5.0） | 行业中立化与通用品类路由；金融、互联网与 SaaS、AI、机器人与先进制造、新能源、零售与消费品六个行业包（典型品类、降本杠杆、主要风险）；公司规模三档（初创、中型、大型的授权档、制度深度、人手配置） |
+| `skills/procurement-regional-packs.md`（v1.5.0） | 中国内地、新加坡、欧盟、美国、日本、泰国、马来西亚七地监管包：第三方与外包风险、数据保护与跨境、采购程序与反贿赂和竞争法、电子发票与预提税，每行带官方来源、日期和核实状态，附合同条款落点 |
+| `skills/procurement-playbooks.md`（v1.5.0） | 费控规则包（动因预算、滚动预测、Showback/Chargeback、费用政策、自动化规则）、应该成本模型、SRM 与 QBR 和联合降本、谈判 BATNA 与让步计划和复盘库、Rate Card 与 SOW 里程碑、引导式采购、影子 AI 自查、立项三问、CUD、动态贴现 |
 
-* **用前先填公司画像**：按 core §1 的九项在本地写 `private_config/company-profile.md`（已被 `.gitignore` 拦截），再提供给助理。手册里的审批档位均为示例，待替换为本公司 DOA。
+* **用前先填公司画像**：按 core §1 的九项（v1.5.0 起加行业、规模档、经营地区三项，共十二项）在本地写 `private_config/company-profile.md`（已被 `.gitignore` 拦截），再提供给助理。手册里的审批档位均为示例，待替换为本公司 DOA。
 * **三平台导入包**：`skills/platforms/` 下有 Claude 技能、ChatGPT 自定义 GPT、Gemini 技能与 Gem 的导入文件，由 `python3 scripts/build_platforms.py --zip outputs/skill-zips` 生成，导入步骤见各平台的 `导入步骤.md`。
-* **台账模板**：`templates/` 11 张 CSV（需求单、采购策略、例外单、支出透视、机会管道、降本确权、续约台账、关联交易上限、供应商长名单、绩效评分、回避名单），示例行均为虚构。
+* **台账模板**：`templates/` 11 张 CSV（需求单、采购策略、例外单、支出透视、机会管道、降本确权、续约台账、关联交易上限、供应商长名单、绩效评分、回避名单），示例行均为虚构。v1.5.0 新增 6 张：应该成本、费率卡、SOW 里程碑、季度业务回顾、谈判复盘、费用回挂，共 17 张。
+* **选行业包、规模档和地区包（v1.5.0）**：先按 industry §30.5 选行业包、§37 定规模档，再按 regional §38.1 判断要读哪几地；原以金融服务公司为例的内容（车辆与资产服务、催收、按回收率付费）归入金融行业包，原文保留。
+* **应该成本测算（v1.5.0）**：`python3 scripts/should_cost.py examples/sample_should_cost.csv`，按材料、工时、管理费、利润自下而上算应该成本，输出报价偏离率和白痴指数，超过阈值（默认 30%，示意）的标出复核。
+* **成熟度自测（v1.5.0）**：`python3 scripts/maturity_check.py examples/sample_maturity_answers.json`，按 spend §21.1 的五级六维和 20 道题输出总级、明年目标、先补的维度和先做的题。
 * **回收率付费测算**：`python3 scripts/recovery_model.py examples/sample_recovery_scenario.json`，比较固定费、低固定加超额佣金、纯佣金三种收车与处置服务费方案的净回收和盈亏平衡回收率。
 * **去公司化扫描**：`tests/test_no_company_info.py` 每次测试都检查邮箱只用示例地址、私有目录没被提交；在本地 `private_config/sensitive_terms.txt`（已被 `.gitignore` 拦截）写好自己的敏感词表后，还会扫描全仓库文本和文件路径，命中即失败。词表本身不进仓库。
 
@@ -127,7 +135,9 @@ open outputs/demo/screening_matrix.xlsx   # macOS
 * `procure_sentinel/reports/` — 交互式 HTML 风险看板、多 Sheet 样式化 Excel 导出器、审批留痕 Markdown 编译器
 * `procure_sentinel/mcp_server/` — 标准 stdio JSON-RPC 2.0 MCP Server
 * `skill/SKILL.md` — Agent Skill 清单文件
-* `skills/` — 五份采购方法手册与 `skills/platforms/` 三平台导入包
-* `templates/` — 11 张 CSV 台账模板（虚构示例行）
+* `skills/` — 八份采购方法手册（v1.5.0 起）与 `skills/platforms/` 三平台导入包
+* `templates/` — 17 张 CSV 台账模板（虚构示例行；v1.5.0 新增 6 张）
 * `scripts/build_platforms.py`、`scripts/recovery_model.py` — 导入包生成与回收率付费测算
+* `scripts/should_cost.py`、`scripts/maturity_check.py` — 应该成本测算与组织成熟度自测（v1.5.0）
+* `CONTRIBUTING.md` — 贡献指南：只加不删、来源与日期、示意数字标注、去公司化扫描（v1.5.0）
 * `scripts/push_to_github.sh` — 含隐私自检与自动单测的一键推送 GitHub 脚本

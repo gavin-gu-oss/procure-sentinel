@@ -1,0 +1,8 @@
+item_id,category,description,quantity,unit,cost_element,driver_qty,driver_unit,rate,rate_currency,element_cost_per_unit,overhead_pct,profit_pct,should_cost_per_unit,quoted_price_per_unit,deviation_pct,assumption_source,notes
+SC-0001,Non-standard parts,SampleCo custom bracket (fictional),500,pcs,material,0.88,kg,4.0,USD,,15,10,,48,,Illustrative,0.8 kg x (1+10% scrap)
+SC-0001,Non-standard parts,SampleCo custom bracket (fictional),500,pcs,machining,0.35,hour,40,USD,,,,,,,Illustrative,
+SC-0001,Non-standard parts,SampleCo custom bracket (fictional),500,pcs,finishing_and_inspection,,,,USD,3.00,,,,,,Illustrative,Outsourced quote allocated
+SC-0001,Non-standard parts,SampleCo custom bracket (fictional),500,pcs,packing_and_freight,,,,USD,1.50,,,,,,Illustrative,Allocated
+SC-0002,IT services,SampleCo data migration SOW (fictional),1,project,senior_engineer,40,day,600,USD,,10,12,,52000,,Illustrative rate card,
+SC-0002,IT services,SampleCo data migration SOW (fictional),1,project,engineer,50,day,400,USD,,,,,,,Illustrative rate card,
+SC-0002,IT services,SampleCo data migration SOW (fictional),1,project,tools_and_travel_cap,,,,USD,2000,,,,,,Illustrative,Capped reimbursable

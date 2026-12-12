@@ -2,6 +2,19 @@
 
 All notable changes to `ProcureSentinel` are documented in this file.
 
+## [1.5.0] - 2026-12-12
+
+- **更新内容（What Changed）**：
+  1. 行业中立化：新增 `skills/procurement-industry-packs.md`（§30–§37）。通用品类路由；原以金融服务公司为例的内容（车辆与资产服务、催收、按回收率付费等）归入金融行业包并建索引（§30.4），原文保留；新增互联网与 SaaS、AI、机器人与先进制造（含 Clear-to-Build、ESI、半导体变体）、新能源、零售与消费品五个行业包；公司规模三档（授权档示例、制度深度、人手配置、升档触发）。
+  2. 地区监管包：新增 `skills/procurement-regional-packs.md`（§38–§45），中国内地、新加坡、欧盟、美国、日本、泰国、马来西亚七地，每地含必查清单、第三方与外包、数据保护与跨境、采购程序与反贿赂和竞争法、电子发票与税、合同条款落点、待核实清单；每行带官方来源、日期和核实状态；§38 总则含适用判断和七地速查对比表。
+  3. 补缺口与实操：新增 `skills/procurement-playbooks.md`（§46–§51），含费控规则包、应该成本模型与算例、SRM 与 QBR 和联合降本、谈判 BATNA 与让步计划和复盘库、Rate Card 与 SOW 里程碑付款、引导式采购、影子 AI 自查、立项三问、CUD、动态贴现（计营运资金，不计 Hard Saving）。
+  4. 旧说法的更正以"1.5.0 更正与补充"附在原节后，原文不删：methods §9、§24.1、§24.4；vendor §8、§10.5、§10.6、§14.3、§25.3；toolkit §28.1、§28.2；spend §20.7（DORA 罚款条款号与 CTPP 名单、DORA 事件时限、SR 23-4 替代征求意见稿、MAS 登记册频率与条款号版本、141 号文时限、金规〔2024〕24 号、各地预提税与流转税、日本取適法与消费税过渡措施、泰国租购监管、马来西亚 PDPA 修法与 RMiT 2026 版等）。
+  5. 开源工程化：新增 `scripts/should_cost.py`、`scripts/maturity_check.py` 及虚构样例与单测；新增 6 张 CSV 模板（should-cost、rate-card、sow-milestones、qbr-scorecard、negotiation-debrief、cost-allocation）；新增英文 `README.en.md` 与 `CONTRIBUTING.md`；README 同步。
+  6. core 文件分工表、§1 公司画像（加行业、规模档、经营地区三项）、§2 品类说明、§3 路由加新行；`scripts/build_platforms.py` 纳入三份新手册，导入包重新生成；`profiles/` 两个金融相关模板加行业包注释；导入步骤文件数同步；版本号升至 1.5.0。
+- **更新原因（Why）**：让方法库从"去掉公司名的专用版"变成任何行业、任何规模、多个地区的公司都能直接用的间接采购与支出管理工具箱，并按官方来源更新监管与税务说法。
+- **更新时间（When）**：2026-12-12
+- **更新人（Updated By）**：仓库维护者，由 Claude 协助修订
+
 ## [1.4.0] - 2026-12-12
 
 - **更新内容（What Changed）**：

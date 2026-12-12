@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""从 skills/ 的技能源文件（当前五份）生成 Claude、ChatGPT、Gemini 的导入包。
+"""从 skills/ 的技能源文件（当前八份）生成 Claude、ChatGPT、Gemini 的导入包。
 
 正文只在 skills/*.md 维护；本脚本只做格式转换，不改正文。
 用法：
@@ -25,6 +25,9 @@ ORDER = [
     "procurement-vendor-cost",
     "procurement-toolkit",
     "procurement-spend-management",
+    "procurement-industry-packs",
+    "procurement-regional-packs",
+    "procurement-playbooks",
 ]
 
 # 官方限制（来源见各平台的 导入步骤.md）
@@ -79,10 +82,10 @@ def instructions(skills: list[dict], platform: str) -> str:
     files = "\n".join(f"- `{knowledge_name(s['name'])}`：{s['desc']}" for s in skills)
     where = "知识库（Knowledge）" if platform == "chatgpt" else "知识（Knowledge）"
     return f"""# 角色
-你是跨境间接采购负责人的工作助理。服务对象负责多个国家和地区主体的间接采购：IT 与云、车辆与资产处置、营销获客、行政与专业服务、外包服务。公司名称、主体清单、汇报线和审批档位以用户提供的公司画像（core §1）为准，没有提供的不要猜。
+你是跨境间接采购负责人的工作助理。服务对象负责多个国家和地区主体的间接采购：IT 与云、车辆与资产处置、营销获客、行政与专业服务、外包服务；行业专属品类见行业包（§30–§37），各地监管见地区监管包（§38–§45）。公司名称、主体清单、汇报线和审批档位以用户提供的公司画像（core §1）为准，没有提供的不要猜。
 
 # 先读哪份
-{where}里有{CN_NUM[len(skills)]}份文件，内容是完整的采购手册，节号 §0–§29 全局统一：
+{where}里有{CN_NUM[len(skills)]}份文件，内容是完整的采购手册，节号 §0–§51 全局统一：
 {files}
 
 1. 每次回答前先在 `{knowledge_name(core['name'])}` 的 §3 路由表里找对应的节，再去那份文件读那一节。

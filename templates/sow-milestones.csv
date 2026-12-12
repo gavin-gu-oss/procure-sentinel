@@ -1,0 +1,2 @@
+sow_id,vendor_id,project_name,milestone_no,deliverable,acceptance_criteria,payment_pct,payment_amount,currency,planned_date,accepted_date,accepted_by,change_orders_cumulative_pct,notes
+SOW-0001,V01,Example data migration,1,Migration design signed off,Design reviewed by business owner and IT security,20,10400,USD,2027-02-28,,,0,Example row only; final milestone holds at least 20% until acceptance

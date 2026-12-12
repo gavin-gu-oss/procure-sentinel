@@ -1,0 +1,2 @@
+period_month,cost_pool,category_l1,vendor_id,total_amount,currency,driver,department,driver_qty,allocated_amount,method_showback_or_chargeback,untagged_amount,notes
+2027-01,Cloud shared,Tech & Compute,V02,50000,USD,vCPU hours,Product A,60,30000,Showback,0,Example row only; driver_qty is the department share in percent
