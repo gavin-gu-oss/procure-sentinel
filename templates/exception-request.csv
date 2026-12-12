@@ -1,0 +1,2 @@
+exception_id,request_date,legal_entity,category,vendor_name,amount,currency,exception_type,direct_award_ground,market_check_summary,price_reasonableness_evidence,alternative_plan,is_related_party,approver,approval_date,reported_month
+EX-0001,2026-01-15,SampleCo SG Pte. Ltd.,Tech & Compute,Example Vendor A,0,SGD,direct_award,23.4.4-1 sole licensed source (example),Example row only,Example row only,Example row only,N,,,2026-01

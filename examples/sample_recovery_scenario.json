@@ -1,0 +1,12 @@
+{
+  "_note": "虚构示例数据，仅演示计算方法",
+  "currency": "USD",
+  "units": 200,
+  "avg_appraised_value": 12000,
+  "avg_outstanding": 15000,
+  "options": [
+    {"name": "现行：固定费", "fixed_fee_per_unit": 600, "success_fee_pct": 0, "hurdle_rate": 0, "expected_recovery_rate": 0.78},
+    {"name": "方案A：低固定+超额佣金", "fixed_fee_per_unit": 250, "success_fee_pct": 0.10, "hurdle_rate": 0.75, "expected_recovery_rate": 0.82},
+    {"name": "方案B：纯佣金", "fixed_fee_per_unit": 0, "success_fee_pct": 0.06, "hurdle_rate": 0, "expected_recovery_rate": 0.82}
+  ]
+}

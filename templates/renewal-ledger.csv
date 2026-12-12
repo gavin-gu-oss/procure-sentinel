@@ -1,0 +1,2 @@
+contract_id,legal_entity,country,category_l1,vendor_name,parent_vendor,is_related_party,annual_cap_if_related,start_date,expiry_date,auto_renewal,opt_out_notice_days,opt_out_deadline,annual_value_local,currency,annual_value_usd,price_escalation_cap,minimum_commitment,true_up_date,dpo_days,dpa_signed,business_owner,procurement_owner,next_action,action_due_date,notes
+CT-0001,SampleCo SG Pte. Ltd.,SG,Tech & Compute,Example Cloud SG,Example Cloud Group,N,,2025-07-01,2027-06-30,N,90,2027-04-01,0,SGD,0,,,,30,Y,,,Renegotiate,,Example row only

@@ -3,7 +3,7 @@ name: procure-sentinel
 description: Use when screening or shortlisting suppliers for cross-border indirect procurement (cloud/AI/SaaS, hardware/IoT, marketing, BPO and collections, vehicle and asset services, office/travel/consulting), checking a bidder list for sanctions, shell companies, bid-rigging or employee conflicts of interest, auditing a shortlisted vendor's data room (MSA, DPA, SOC 2, insurance), or turning ProcureSentinel outputs into an approval memo. 跨境间接采购供应商资审、围标串标与利益冲突排查、短名单资料包审阅时使用。
 ---
 
-# ProcureSentinel 供应商资审技能 (v1.2.0)
+# ProcureSentinel 供应商资审技能 (v1.3.0)
 
 把一份投标/报名名单变成可审计的资审结论：先确定性地筛掉红线主体，再只对短名单做带原文引号和页码复核的资料包审阅，最后按品类权重出 10 分制结论。
 
@@ -53,6 +53,10 @@ procure-sentinel audit --dataroom datarooms/<VendorID> --vendor "<Vendor Name>" 
 ## 4. 出结论 Compile the decision
 
 对每家短名单输出：决定、10 分制分项得分、触发的红线及证据、已核验的文档风险、需要谈判修改的条款。商务、财税与内控口径（降本分类、落地税后 TCO、五单审计、续约台账、五部门联审）按 `docs/GLOBAL_GOVERNANCE_PLAYBOOK.md` 执行。
+
+## 5. 资审之外的采购工作 Beyond vendor screening
+
+整套间接采购方法（制度与 DOA、四种采购方式与档位、降本确权、管理层汇报、谈判、续约台账、周报和 90 天计划）在 `skills/` 的四份手册里，节号 §0–§29 全局统一，先读 `skills/indirect-procurement-core.md` 的 §3 路由表。用前按它的 §1 在本地写好公司画像（`private_config/`，不提交）。CSV 台账模板在 `templates/`；回收率付费方案用 `python3 scripts/recovery_model.py examples/sample_recovery_scenario.json` 测算。
 
 ## 常见错误 Common mistakes
 

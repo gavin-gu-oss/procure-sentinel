@@ -1,0 +1,2 @@
+period_month,legal_entity,country,cost_center,vendor_name,parent_vendor,is_related_party,category_l1,category_l2,description,po_number,invoice_number,amount_local,currency,fx_rate_to_reporting,amount_reporting,payment_terms_days,contract_id,source_system
+2026-01,SampleCo SG Pte. Ltd.,SG,IT-SG,Example Cloud SG,Example Cloud Group,N,Tech & Compute,Public Cloud,Compute and storage monthly bill,PO-0001,INV-0001,10000,SGD,0.74,7400,30,CT-0001,AP

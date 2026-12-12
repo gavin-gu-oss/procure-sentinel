@@ -2,6 +2,20 @@
 
 All notable changes to `ProcureSentinel` are documented in this file.
 
+## [1.3.0] - 2026-12-12
+
+- **更新内容（What Changed）**：
+  1. 新增 `skills/` 跨境间接采购方法库四份：`indirect-procurement-core`、`procurement-sourcing-methods`、`procurement-vendor-cost`、`procurement-toolkit`，覆盖制度与 DOA、四种采购方式与档位、境内招投标法定程序、内控与合同红线、七类供应商资审、跨境税务 TCO、云与大模型成本、回收率付费、谈判、周报与 90 天计划；节号 §0–§29 全局统一。公司相关内容改为"公司画像：用前先填"（core §1），对标改为公开监管与行业规则（R1–R5）加【通行】做法。
+  2. 新增 `skills/platforms/` Claude、ChatGPT、Gemini 三平台导入包及 `scripts/build_platforms.py`（校验技能名、描述长度、主指令长度、知识文件数，可打 zip）。
+  3. 新增 `templates/` 11 张 CSV 台账模板，示例行为虚构主体。
+  4. 新增 `scripts/recovery_model.py` 与 `examples/sample_recovery_scenario.json`：收车、拍卖、催收服务费按回收率付费的方案测算。
+  5. 新增 `tests/test_no_company_info.py`：始终检查邮箱只用示例地址、私有目录未被提交；有本地词表（`private_config/sensitive_terms.txt`，不进仓库）时扫描全仓库文本与路径，命中即失败。另加导入包同步与回收率模型测试。
+  6. 去掉可指向特定公司的组合：上市规则、交易所 ESG 指引、租购法规改为通用写法；历史条目里的行业写法改为"资产金融"，更新人只写 GitHub 账号。
+  7. `skill/SKILL.md` 增加第 5 节，指向方法库、模板和测算脚本；README 增加方法库说明；版本号升至 1.3.0。
+- **更新原因（Why）**：把资审之外的整套间接采购方法沉淀为可复用、可导入多个 AI 平台的通用配置，并用自动扫描保证公开仓库不带任何特定公司信息。
+- **更新时间（When）**：2026-12-12
+- **更新人（Updated By）**：`gavin-gu-oss`，由 Claude 协助修订
+
 ## [1.2.0] - 2026-12-11
 
 - **更新内容（What Changed）**：

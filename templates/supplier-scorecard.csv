@@ -1,0 +1,2 @@
+scorecard_id,period,vendor_id,vendor_name,legal_entity,category_l1,sla_quality_score,cost_cooperation_score,delivery_response_score,compliance_security_score,innovation_collab_score,weighted_score,grade,major_violation_yes_no,violation_note,action,reviewer,review_date
+SC-0001,2026-Q1,V01,Example Vendor A,SampleCo SG Pte. Ltd.,Corporate Ops,8,7,8,9,6,7.8,B,N,,Continue,,

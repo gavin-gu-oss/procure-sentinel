@@ -1,0 +1,2 @@
+strategy_id,request_id,legal_entity,category_l1,category_l2,scope_summary,annual_value_estimate,currency,aggregated_90d_value,tier,sensitive_category_yes_no,related_party_yes_no,supplier_market_count,requirement_clarity,price_main_factor_yes_no,urgency,chosen_method,method_rationale,min_quotes,evaluation_panel,joint_review_required,timeline_start,timeline_award,approver,approval_date,notes
+SS-0001,DR-0001,SampleCo SG Pte. Ltd.,Corporate Ops,Office Supplies,Example row only,0,SGD,0,T1,N,N,5,high,Y,normal,rfq,Example row only,3,,N,2026-02-01,2026-02-20,,,Example row only
